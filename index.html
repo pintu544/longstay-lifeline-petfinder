@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f1e8">
+  <meta name="description" content="A synthetic demo for listing improvements and sandbox sponsorships for pets predicted to wait longer.">
+  <title>Long-Stay Lifeline — Give the overlooked a little more time</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="model.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Long-Stay Lifeline home">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 35S5 26 5 15.5C5 9.7 12.5 6.8 20 14c7.5-7.2 15-4.3 15 1.5C35 26 20 35 20 35Z"/><path d="M12 20c2 2 4 3 8 3s6-1 8-3"/></svg>
+      <span>Long-Stay <b>Lifeline</b></span>
+    </a>
+    <div class="header-actions">
+      <span class="demo-tag" data-i18n="demoTag">SYNTHETIC DEMO</span>
+      <div class="language-toggle" role="group" aria-label="Language">
+        <button type="button" data-language="en" aria-pressed="true">EN</button>
+        <button type="button" data-language="ms" aria-pressed="false">BM</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="intro" id="top" aria-labelledby="page-title">
+      <div class="intro-copy">
+        <h1 id="page-title" data-i18n="title">Give overlooked pets<br>a little more time.</h1>
+        <p class="intro-text" data-i18n="introText">Spot listing changes that may help, then direct a little monthly care toward pets predicted to wait longer.</p>
+      </div>
+      <aside class="honesty-note" aria-label="Demo disclosure">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 22 20H2L12 3Z"/><path d="M12 9v5m0 3h.01"/></svg>
+        <div><strong data-i18n="honestyTitle">A transparent demo</strong><p data-i18n="honestyText">Model data is synthetic. Checkout is sandbox-only. No real donations are collected.</p></div>
+      </aside>
+    </section>
+
+    <section class="score-section" aria-labelledby="score-heading">
+      <div class="section-heading">
+        <div><p class="eyebrow" data-i18n="scoreEyebrow">Try a fresh listing</p><h2 id="score-heading" data-i18n="scoreTitle">What might make this pet wait?</h2></div>
+        <span class="step-mark" aria-hidden="true">01</span>
+      </div>
+      <div class="score-layout">
+        <form id="score-form" aria-labelledby="score-heading">
+          <div class="form-grid">
+            <div class="field"><label for="pet-type" data-i18n="typeLabel">Pet type</label><select id="pet-type" name="type"><option value="dog" data-i18n="dog">Dog</option><option value="cat" data-i18n="cat">Cat</option></select></div>
+            <div class="field"><label for="age" data-i18n="ageLabel">Age (months)</label><input id="age" name="ageMonths" type="number" min="0" max="180" value="24" inputmode="numeric" required></div>
+            <div class="field"><label for="size" data-i18n="sizeLabel">Size</label><select id="size" name="size"><option value="small" data-i18n="small">Small</option><option value="medium" data-i18n="mediumSize">Medium</option><option value="large" data-i18n="large">Large</option></select></div>
+            <div class="field"><label for="sex" data-i18n="sexLabel">Sex</label><select id="sex" name="sex"><option value="female" data-i18n="female">Female</option><option value="male" data-i18n="male">Male</option></select></div>
+            <div class="field"><label for="photos" data-i18n="photosLabel">Photo count</label><input id="photos" name="photoCount" type="number" min="0" max="100" value="3" inputmode="numeric" required></div>
+            <div class="field"><label for="words" data-i18n="wordsLabel">Description length (words)</label><input id="words" name="descriptionWords" type="number" min="0" max="10000" value="40" inputmode="numeric" required></div>
+            <div class="field"><label for="fee" data-i18n="feeLabel">Adoption fee (RM)</label><input id="fee" name="feeRM" type="number" min="0" max="100000" step="any" value="100" inputmode="decimal" required></div>
+            <fieldset class="check-group"><legend data-i18n="careLegend">Care details</legend>
+              <label class="check"><input name="vaccinated" type="checkbox" checked><span data-i18n="vaccinated">Vaccinated</span></label>
+              <label class="check"><input name="sterilized" type="checkbox" checked><span data-i18n="sterilized">Sterilized</span></label>
+              <label class="check"><input name="healthComplete" type="checkbox" checked><span data-i18n="healthComplete">Health fields complete</span></label>
+              <label class="check"><input name="hasVideo" type="checkbox"><span data-i18n="hasVideo">Has a video</span></label>
+            </fieldset>
+            <div class="field range-field"><label for="darkness"><span data-i18n="darknessLabel">Coat darkness</span><output id="darkness-value" for="darkness">40%</output></label><input id="darkness" name="darkness" type="range" min="0" max="100" value="40"><span class="field-hint" data-i18n="darknessHint">Coat darkness affects this synthetic score and is checked in subgroup metrics. It is never suggested as a fix.</span></div>
+          </div>
+          <p id="validation-message" class="validation-message" role="alert" aria-live="polite"></p>
+          <button class="button button-primary score-button" type="submit"><span data-i18n="scoreButton">See this listing’s demo score</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+        </form>
+
+        <section id="score-result" class="result-panel" aria-labelledby="result-heading" aria-live="polite">
+          <div class="result-top"><div><span class="result-label" data-i18n="resultLabel">P(wait &gt; 90 days)</span><h3 id="result-heading" data-i18n="awaitingScore">Your listing score will appear here</h3></div><div class="score-orbit"><span id="risk-number">—</span><small>/ 100</small></div></div>
+          <div class="risk-meter" aria-hidden="true"><span id="risk-meter-fill"></span></div>
+          <p class="result-disclaimer" data-i18n="resultDisclaimer">Illustrative probability from synthetic data, not an adoption forecast.</p>
+          <div class="drivers-wrap"><h4 data-i18n="driversTitle">Small changes to consider</h4><p id="drivers-empty" class="muted" data-i18n="driversEmpty">Score a listing to see practical, fixable suggestions.</p><ul id="drivers-list" class="drivers-list"></ul></div>
+          <p id="individual-drops-note" class="individual-drops-note" data-i18n="individualDrops">Each driver is an individual estimate; drops are not additive.</p>
+          <button id="result-sponsor" class="text-button" type="button" hidden><span data-i18n="sponsorThisListing">Sponsor this listing</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+        </section>
+      </div>
+    </section>
+
+    <section class="queue-section" aria-labelledby="queue-heading">
+      <div class="section-heading queue-heading">
+        <div><p class="eyebrow" data-i18n="queueEyebrow">Meet a few demo pets</p><h2 id="queue-heading" data-i18n="queueTitle">A longer wait deserves a closer look.</h2><p class="section-intro" data-i18n="queueIntro">These six fictional profiles are ranked by the synthetic model’s risk score.</p></div>
+        <span class="step-mark" aria-hidden="true">02</span>
+      </div>
+      <ol id="pet-queue" class="pet-queue"></ol>
+    </section>
+
+    <section id="sponsor-section" class="sponsor-section" aria-labelledby="sponsor-heading">
+      <div class="sponsor-copy">
+        <p class="eyebrow" data-i18n="sponsorEyebrow">Make room for one more</p>
+        <h2 id="sponsor-heading" tabindex="-1" data-i18n="sponsorTitle">Be a steady part of their story.</h2>
+        <p id="sponsor-pet-name" class="selected-name" data-i18n="sponsorChoose">Choose a scored listing or a demo pet to begin.</p>
+        <p class="pool-copy" data-i18n="poolCopy">In a real program, pooled funds would be managed through verified rescuers, with records and checks to discourage misuse.</p>
+      </div>
+      <div class="sponsor-panel">
+        <form id="sponsor-form" aria-labelledby="sponsor-heading">
+          <fieldset class="amount-options"><legend data-i18n="amountLegend">Choose a monthly amount</legend>
+            <label><input type="radio" name="monthlyRM" value="10"><span>RM 10</span></label>
+            <label><input type="radio" name="monthlyRM" value="25" checked><span>RM 25</span></label>
+            <label><input type="radio" name="monthlyRM" value="50"><span>RM 50</span></label>
+          </fieldset>
+          <div class="match-row"><span data-i18n="matchLabel">Demo matching pool</span><strong id="match-multiplier">1×</strong></div>
+          <p id="match-explanation" class="match-explanation"></p>
+          <div class="impact-box"><span data-i18n="annualImpactLabel">Estimated impact within 12 months</span><strong id="annual-impact">—</strong><small data-i18n="impactNote">Estimate only. No funds are transferred.</small><small id="retention-note"></small></div>
+          <button class="button button-dark sandbox-button" type="submit"><span data-i18n="sandboxButton">SANDBOX — simulate monthly support</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+          <p class="no-payment" data-i18n="noPayment">No payment details are requested. This button does not charge you.</p>
+        </form>
+        <div id="confirmation" class="confirmation" role="status" hidden></div>
+      </div>
+    </section>
+
+    <section class="cost-section" aria-labelledby="cost-heading">
+      <div class="cost-title"><p class="eyebrow" data-i18n="costEyebrow">An intentionally light model</p><h2 id="cost-heading" data-i18n="costTitle">Low overhead leaves more room for care.</h2><p data-i18n="costIntro">Static hosting and on-device scoring keep the demo’s estimated running costs modest.</p></div>
+      <div class="cost-table-wrap"><table><caption data-i18n="costCaption">Estimated monthly amounts for 1,000 users</caption><tbody>
+        <tr><th scope="row" data-i18n="hostingCost">Static hosting</th><td id="cost-hosting">—</td></tr>
+        <tr><th scope="row" data-i18n="inferenceCost">Model inference (on device)</th><td id="cost-inference">—</td></tr>
+        <tr class="cost-total"><th scope="row" data-i18n="totalCost">Estimated total</th><td id="cost-total">—</td></tr>
+        <tr><th scope="row" data-i18n="fundsRaised">Estimated pledges raised*</th><td id="cost-raised">—</td></tr>
+      </tbody></table><p class="cost-assumptions" id="cost-assumptions"></p></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><span>Long-Stay Lifeline</span><p data-i18n="footerDisclosure">Synthetic model demonstration · Sandbox only · No real donations</p><a href="#top" data-i18n="backToTop">Back to top ↑</a></footer>
+</body>
+</html>

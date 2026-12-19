@@ -1,0 +1,130 @@
+{
+  "featureNames": [
+    "intercept",
+    "isCat",
+    "ageLog",
+    "isMedium",
+    "isLarge",
+    "isMale",
+    "notVaccinated",
+    "notSterilized",
+    "healthIncomplete",
+    "photoScore",
+    "hasVideo",
+    "descScore",
+    "feeScore",
+    "darkness"
+  ],
+  "coefficients": [
+    -1.284577940445,
+    -0.124544468556,
+    2.093967800531,
+    0.195178411207,
+    0.444179365731,
+    0.073955302013,
+    0.493065441835,
+    0.406463767147,
+    0.6896915436,
+    -1.106764625073,
+    -0.550038229574,
+    -0.665766055694,
+    0.810707290816,
+    0.643990036647
+  ],
+  "metrics": {
+    "auc": 0.714027,
+    "calibrationBins": [
+      {
+        "bin": 1,
+        "n": 4,
+        "meanPredicted": 0.084168,
+        "prevalence": 0.0
+      },
+      {
+        "bin": 2,
+        "n": 34,
+        "meanPredicted": 0.168286,
+        "prevalence": 0.205882
+      },
+      {
+        "bin": 3,
+        "n": 94,
+        "meanPredicted": 0.25836,
+        "prevalence": 0.223404
+      },
+      {
+        "bin": 4,
+        "n": 145,
+        "meanPredicted": 0.353342,
+        "prevalence": 0.331034
+      },
+      {
+        "bin": 5,
+        "n": 206,
+        "meanPredicted": 0.449892,
+        "prevalence": 0.470874
+      },
+      {
+        "bin": 6,
+        "n": 302,
+        "meanPredicted": 0.550452,
+        "prevalence": 0.559603
+      },
+      {
+        "bin": 7,
+        "n": 318,
+        "meanPredicted": 0.651938,
+        "prevalence": 0.622642
+      },
+      {
+        "bin": 8,
+        "n": 281,
+        "meanPredicted": 0.749077,
+        "prevalence": 0.754448
+      },
+      {
+        "bin": 9,
+        "n": 197,
+        "meanPredicted": 0.844414,
+        "prevalence": 0.832487
+      },
+      {
+        "bin": 10,
+        "n": 19,
+        "meanPredicted": 0.925671,
+        "prevalence": 0.947368
+      }
+    ],
+    "subgroups": {
+      "olderPetsAge60Plus": {
+        "n": 228,
+        "prevalence": 0.710526,
+        "meanPredicted": 0.719711,
+        "brier": 0.192495
+      },
+      "youngerPetsUnderAge60": {
+        "n": 1372,
+        "prevalence": 0.562682,
+        "meanPredicted": 0.567159,
+        "brier": 0.21215
+      },
+      "darkCoatsDarkness70Plus": {
+        "n": 474,
+        "prevalence": 0.658228,
+        "meanPredicted": 0.647847,
+        "brier": 0.19319
+      },
+      "lighterCoatsUnderDarkness70": {
+        "n": 1126,
+        "prevalence": 0.552398,
+        "meanPredicted": 0.564083,
+        "brier": 0.216152
+      }
+    },
+    "trainN": 6400,
+    "testN": 1600
+  },
+  "dataLabel": "SYNTHETIC ONLY \u2014 generated from stated priors; not real shelter or adoption data.",
+  "seed": 20261219,
+  "n": 8000
+}

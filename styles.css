@@ -73,7 +73,9 @@ h1 em { color: var(--green); font-weight: 400; }
 .range-field output { color: var(--green); font-variant-numeric: tabular-nums; }
 .range-field input { width: 100%; min-height: 44px; accent-color: var(--green); }
 .field-hint { color: var(--muted); font-size: .75rem; line-height: 1.4; }
-.button { min-height: 52px; padding: .7rem 1rem; display: inline-flex; align-items: center; justify-content: space-between; gap: 1rem; border: 0; border-radius: 8px; font-weight: 760; text-align: left; cursor: pointer; transition: background-color .16s ease, transform .16s ease; }
+.button { max-width: 100%; min-height: 52px; height: auto; padding: .7rem 1rem; display: inline-flex; align-items: center; justify-content: space-between; gap: .75rem; border: 0; border-radius: 8px; font-weight: 760; line-height: 1.3; text-align: left; white-space: normal; overflow-wrap: anywhere; cursor: pointer; transition: background-color .16s ease, transform .16s ease; }
+.button > span { min-width: 0; flex: 1 1 auto; overflow-wrap: anywhere; }
+button { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
 .button:disabled { opacity: .58; cursor: not-allowed; transform: none; }
 .button svg, .text-button svg { width: 20px; height: 20px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .button:hover { transform: translateY(-2px); }
@@ -103,7 +105,8 @@ h1 em { color: var(--green); font-weight: 400; }
 .driver-title { font-weight: 700; }
 .driver-suggestion { grid-column: 1; color: #e4efdf; line-height: 1.4; }
 .driver-drop { grid-column: 2; grid-row: 1 / span 2; align-self: center; padding: .35rem .5rem; border-radius: 5px; color: #1e3327; background: var(--sun); font-size: .75rem; font-weight: 800; white-space: nowrap; }
-.text-button { min-height: 44px; margin-top: auto; padding: 1rem 0 0; display: inline-flex; align-items: center; gap: .5rem; align-self: flex-start; border: 0; background: none; color: #ffdc8d; font-weight: 750; text-align: left; text-decoration: underline; text-underline-offset: .22em; cursor: pointer; }
+.text-button { min-height: 44px; height: auto; margin-top: auto; padding: 1rem 0 0; display: inline-flex; align-items: center; gap: .5rem; align-self: flex-start; border: 0; background: none; color: #ffdc8d; font-weight: 750; line-height: 1.3; text-align: left; text-decoration: underline; text-underline-offset: .22em; cursor: pointer; }
+.text-button > span { min-width: 0; overflow-wrap: anywhere; }
 .text-button[hidden] { display: none; }
 
 .queue-section { max-width: none; padding-top: 4.5rem; padding-bottom: 5rem; background: var(--paper-deep); }
@@ -124,7 +127,7 @@ h1 em { color: var(--green); font-weight: 400; }
 .pet-card-foot { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: .6rem; padding-top: .75rem; border-top: 1px solid var(--paper-deep); }
 .pet-risk { color: var(--green); font-size: .8rem; font-weight: 800; }
 .pet-risk b { font-variant-numeric: tabular-nums; }
-.pet-select { min-height: 44px; padding: .5rem .7rem; border: 1px solid var(--green); border-radius: 6px; color: var(--green); background: transparent; font-size: .75rem; font-weight: 750; cursor: pointer; }
+.pet-select { min-height: 44px; height: auto; padding: .5rem .7rem; border: 1px solid var(--green); border-radius: 6px; color: var(--green); background: transparent; font-size: .75rem; font-weight: 750; line-height: 1.3; text-align: center; cursor: pointer; }
 .pet-select:hover { color: white; background: var(--green); }
 
 .sponsor-section { max-width: 1240px; margin: 0 auto; padding: clamp(3rem, 7vw, 6rem) clamp(1rem, 4vw, 3.5rem); display: grid; grid-template-columns: minmax(0, .9fr) minmax(340px, 1.1fr); gap: clamp(2rem, 7vw, 6rem); align-items: start; }
@@ -212,6 +215,10 @@ h1 em { color: var(--green); font-weight: 400; }
   .brand-mark { width: 29px; height: 29px; }
   .form-grid { grid-template-columns: 1fr; }
   .check-group, .range-field { grid-column: 1; }
+  .button { width: 100%; min-height: 56px; padding: .8rem .9rem; font-size: .95rem; }
+  .pet-card-foot { flex-wrap: wrap; }
+  .pet-select { flex: 1 1 100%; width: 100%; }
+  .amount-options label span { padding-inline: .4rem; overflow-wrap: anywhere; text-align: center; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }

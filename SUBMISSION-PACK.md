@@ -43,3 +43,9 @@ Status: built and deployed Dec 2026. **Not filed.** Filing needs the owner's exp
 - [ ] Final writeup ≤1,500 words from the outline above; disclosure verbatim.
 - [ ] Redeploy, re-verify live URL + every submitted link returns 200.
 - [ ] **Owner go required before filing. File by 26 Feb.**
+
+## Update 19 Dec 2026 — starter-data attempt
+- Competition slug verified: `petfinder-ai-fur-good` (Kaggle, entered solo, rules accepted).
+- Kaggle API auth from this VM FAILED: stored token (`~/.kaggle/access_token` and Doppler `KAGGLE_API_KEY`, same 37-char value) returns 401 Bearer and Basic; unauthenticated download 401. Token is dead/rotated — Pintu must generate a fresh token at kaggle.com/settings/api (or OAuth `kaggle auth login` in his browser) and save to Doppler `KAGGLE_API_KEY`. Never paste in chat.
+- Ready to run the moment data lands: `notebook/train_real.py` (auto-finds AdoptionSpeed CSV, label AdoptionSpeed==4, grouped-by-RescuerID split, AUC/calibration/subgroups, exports coefficients in app feature order) and `WRITEUP-DRAFT.md` (~430 words, [REAL] placeholders).
+- Then: swap coefficients in model.js, update labels from synthetic to real, rerun tests, redeploy, refresh demo, publish notebook. No submission yet.

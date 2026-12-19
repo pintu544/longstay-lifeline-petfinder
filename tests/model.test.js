@@ -52,9 +52,9 @@ test('poor-listing drivers are fixable, non-empty, and sorted by descending indi
   }
 });
 
-test('fee counterfactual still lowers a fee above the RM500 feature cap', () => {
+test('fee is not suggested as a fix: real-data fee association is negative (not causal)', () => {
   const result = model.scoreListing({ ...completePet, photoCount: 8, hasVideo: true, descriptionWords: 150, feeRM: 1200 });
-  assert.ok(result.drivers.some((driver) => driver.key === 'fee' && driver.expectedDrop > 0));
+  assert.ok(!result.drivers.some((driver) => driver.key === 'fee'));
 });
 
 test('sponsor impact estimates 92% monthly retention within a 12-month window', () => {
@@ -107,7 +107,7 @@ test('ranked sample queue is sorted by descending risk', () => {
 });
 
 test('model embeds exactly the coefficients exported by the trainer', () => {
-  const trained = JSON.parse(fs.readFileSync(path.join(__dirname, '../notebook/coefficients.json'), 'utf8'));
+  const trained = JSON.parse(fs.readFileSync(path.join(__dirname, '../notebook/coefficients_real.json'), 'utf8'));
   assert.deepEqual(model.FEATURE_NAMES, trained.featureNames);
   assert.deepEqual(model.COEFFICIENTS, trained.coefficients);
 });

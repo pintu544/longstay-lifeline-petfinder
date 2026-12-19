@@ -1,0 +1,132 @@
+{
+  "sourceFile": "train.csv",
+  "source": "Kaggle petfinder-ai-fur-good competition starter data (petfinder-adoption-prediction/train/train.csv), downloaded via Kaggle API 19 Dec 2026; not scraped",
+  "dataLabel": "REAL STARTER DATA \u2014 Kaggle competition train.csv; label AdoptionSpeed==4 proxy",
+  "label": "AdoptionSpeed==4 (no adoption within ~100 days)",
+  "split": "grouped by RescuerID 80/20",
+  "featureNames": [
+    "intercept",
+    "isCat",
+    "ageLog",
+    "isMedium",
+    "isLarge",
+    "isMale",
+    "notVaccinated",
+    "notSterilized",
+    "healthIncomplete",
+    "photoScore",
+    "hasVideo",
+    "descScore",
+    "feeScore",
+    "darkness"
+  ],
+  "coefficients": [
+    -0.80293318788,
+    -0.056975133779,
+    1.364660673869,
+    0.166106958515,
+    -0.081838092027,
+    -0.305716502134,
+    0.008567207468,
+    -0.53437302714,
+    0.491688846888,
+    -1.000393708504,
+    -0.081737265235,
+    -0.422711952108,
+    -0.15033002698,
+    0.40413224928
+  ],
+  "metrics": {
+    "auc": 0.65383,
+    "trainN": 11501,
+    "testN": 3492,
+    "prevalence": 0.242268,
+    "meanPredicted": 0.297215,
+    "brier": 0.178069,
+    "ece": 0.054947,
+    "calibrationBins": [
+      {
+        "bin": 1,
+        "n": 30,
+        "meanPredicted": 0.086715,
+        "prevalence": 0.033333
+      },
+      {
+        "bin": 2,
+        "n": 725,
+        "meanPredicted": 0.161795,
+        "prevalence": 0.102069
+      },
+      {
+        "bin": 3,
+        "n": 1248,
+        "meanPredicted": 0.250002,
+        "prevalence": 0.214744
+      },
+      {
+        "bin": 4,
+        "n": 810,
+        "meanPredicted": 0.345718,
+        "prevalence": 0.307407
+      },
+      {
+        "bin": 5,
+        "n": 454,
+        "meanPredicted": 0.443833,
+        "prevalence": 0.356828
+      },
+      {
+        "bin": 6,
+        "n": 191,
+        "meanPredicted": 0.536547,
+        "prevalence": 0.413613
+      },
+      {
+        "bin": 7,
+        "n": 32,
+        "meanPredicted": 0.641047,
+        "prevalence": 0.375
+      },
+      {
+        "bin": 8,
+        "n": 2,
+        "meanPredicted": 0.722597,
+        "prevalence": 0.5
+      },
+      {
+        "bin": 9,
+        "n": 0,
+        "meanPredicted": null,
+        "prevalence": null
+      },
+      {
+        "bin": 10,
+        "n": 0,
+        "meanPredicted": null,
+        "prevalence": null
+      }
+    ],
+    "subgroups": {
+      "older60Plus": {
+        "n": 131,
+        "prevalence": 0.29771,
+        "brier": 0.2445
+      },
+      "darkCoat": {
+        "n": 2048,
+        "prevalence": 0.229004,
+        "brier": 0.173356
+      },
+      "youngerUnder60": {
+        "n": 3361,
+        "prevalence": 0.240107,
+        "brier": 0.17548
+      },
+      "lighterCoat": {
+        "n": 1444,
+        "prevalence": 0.26108,
+        "brier": 0.184753
+      }
+    }
+  }
+}

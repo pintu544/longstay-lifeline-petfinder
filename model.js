@@ -2,31 +2,31 @@
   "use strict";
 
   const FEATURE_NAMES = ["intercept", "isCat", "ageLog", "isMedium", "isLarge", "isMale", "notVaccinated", "notSterilized", "healthIncomplete", "photoScore", "hasVideo", "descScore", "feeScore", "darkness"];
-  // Exact values exported by notebook/train.py from the seeded synthetic training run.
-  const COEFFICIENTS = [-1.284577940445, -0.124544468556, 2.093967800531, 0.195178411207, 0.444179365731, 0.073955302013, 0.493065441835, 0.406463767147, 0.6896915436, -1.106764625073, -0.550038229574, -0.665766055694, 0.810707290816, 0.643990036647];
+  // Exact values exported by notebook/train_real.py from Kaggle starter data (14,993 rows; grouped-by-RescuerID holdout AUC 0.654).
+  const COEFFICIENTS = [-0.80293318788, -0.056975133779, 1.364660673869, 0.166106958515, -0.081838092027, -0.305716502134, 0.008567207468, -0.53437302714, 0.491688846888, -1.000393708504, -0.081737265235, -0.422711952108, -0.15033002698, 0.40413224928];
   const I18N = {
     en: {
       low: "Lower wait risk", medium: "Elevated wait risk", high: "Highest wait risk",
       driverPhotos: "More listing photos", driverVideo: "Add a short video", driverDescription: "Complete the description", driverHealth: "Complete health details", driverVaccinated: "Record vaccination status", driverSterilized: "Record sterilisation status", driverFee: "Review the adoption fee",
       fixPhotos: "Add photos until the listing has at least 8.", fixVideo: "Add a short, clear video of the pet.", fixDescription: "Expand the description to about 150 words.", fixHealth: "Fill in the health fields that are currently missing.", fixVaccinated: "Update the vaccination record if it is available.", fixSterilized: "Update the sterilisation record if it is available.", fixFee: "If appropriate, consider reducing the fee to RM200 or half, whichever is lower.",
-      synthetic: "Synthetic demo estimate",
+      synthetic: "Real starter-data estimate",
       outcome: "P(wait > 90 days)",
       bandMultiplier: "Risk band {band} receives a {multiplier}× demo match.",
       retention: "Estimate assumes 92% monthly retention, or {months} expected retained months within 12 months.",
       individualDrops: "Each driver is an individual estimate; drops are not additive.",
-      darknessDisclosure: "Coat darkness affects this synthetic score and is checked in subgroup metrics. It is never suggested as a fix.",
+      darknessDisclosure: "Coat darkness affects this score (dark-coat holdout Brier 0.173) and is never suggested as a fix.",
       waitedDays: "days waiting"
     },
     ms: {
       low: "Risiko menunggu lebih rendah", medium: "Risiko menunggu meningkat", high: "Risiko menunggu tertinggi",
       driverPhotos: "Lebih banyak foto penyenaraian", driverVideo: "Tambah video pendek", driverDescription: "Lengkapkan penerangan", driverHealth: "Lengkapkan butiran kesihatan", driverVaccinated: "Rekod status vaksinasi", driverSterilized: "Rekod status pemandulan", driverFee: "Semak yuran pengambilan",
       fixPhotos: "Tambah foto sehingga sekurang-kurangnya 8.", fixVideo: "Tambah video pendek dan jelas tentang haiwan ini.", fixDescription: "Panjangkan penerangan kepada kira-kira 150 patah perkataan.", fixHealth: "Lengkapkan medan kesihatan yang masih kosong.", fixVaccinated: "Kemas kini rekod vaksinasi jika tersedia.", fixSterilized: "Kemas kini rekod pemandulan jika tersedia.", fixFee: "Jika sesuai, pertimbangkan untuk mengurangkan yuran kepada RM200 atau separuh, yang lebih rendah.",
-      synthetic: "Anggaran demo sintetik",
+      synthetic: "Anggaran data permulaan sebenar",
       outcome: "P(menunggu > 90 hari)",
       bandMultiplier: "Jalur risiko {band} menerima padanan demo {multiplier}×.",
       retention: "Anggaran mengandaikan pengekalan bulanan 92%, atau {months} bulan dijangka dikekalkan dalam tempoh 12 bulan.",
       individualDrops: "Setiap pemacu ialah anggaran individu; penurunan tidak boleh dijumlahkan.",
-      darknessDisclosure: "Kegelapan bulu mempengaruhi skor sintetik ini dan dinilai dalam metrik subkumpulan. Ia tidak pernah dicadangkan sebagai pembaikan.",
+      darknessDisclosure: "Kegelapan bulu mempengaruhi skor ini (Brier subkumpulan bulu gelap 0.173) dan tidak pernah dicadangkan sebagai pembaikan.",
       waitedDays: "hari menunggu"
     }
   };
@@ -70,7 +70,7 @@
     try { pet = normalize(input); }
     catch (_) { pet = normalize(null); }
     const probability = probabilityFor(pet);
-    const band = probability >= 0.65 ? "high" : probability >= 0.35 ? "medium" : "low";
+    const band = probability >= 0.5 ? "high" : probability >= 0.25 ? "medium" : "low";
     const candidates = [
       ["photos", dropFor(pet, { photoCount: Math.max(pet.photoCount, 8) }), "driverPhotos", "fixPhotos"],
       ["video", dropFor(pet, { hasVideo: true }), "driverVideo", "fixVideo"],

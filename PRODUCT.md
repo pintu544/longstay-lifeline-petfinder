@@ -23,13 +23,13 @@ The demo pairs a transparent, locally scored listing with fixable listing sugges
 The product is a static Malaysia-focused fundraising demo with RM pledge amounts, English and Bahasa Melayu content, and an offline-capable client scoring model.
 
 ## Capabilities and Constraints
-The model is trained only on seeded synthetic examples generated from stated priors. Sponsorship checkout is sandbox-only; no real donation is collected. No PetFinder.my scraping, accounts, external services, or third-party assets are used. Real-data retraining is planned for February.
+The model is trained on real Kaggle starter data (14,993 rows, grouped holdout AUC 0.654). Sample pets are fictional. Sponsorship checkout is sandbox-only; no real donation is collected. No PetFinder.my scraping, accounts, external services, or third-party assets are used.
 
 ## Evidence on Hand
-The project has written requirements and synthetic training assumptions, but no real shelter outcomes, donor data, payment integration, or validated model evidence. All demo pets and performance metrics are illustrative.
+Real starter-data training with grouped-by-rescuer holdout metrics (AUC 0.654, ECE 0.055, subgroup Brier). No donor data or payment integration; demo pets are fictional.
 
 ## Product Principles
-- Label synthetic data and estimated costs wherever they appear.
+- Label fictional sample pets, sandbox checkout, and estimated costs wherever they appear.
 - Keep scoring local, deterministic, and inspectable.
 - Recommend listing improvements a rescuer can act on.
 - Make sponsor amounts and sandbox behavior clear before action.

@@ -65,14 +65,15 @@ def main():
         m = [(y,p) for (_,y,r),p in zip(te,probs) if pred(r)]
         return {'n':len(m),'prevalence':round(sum(y for y,_ in m)/len(m),6) if m else None,
                 'brier':round(sum((p-y)**2 for y,p in m)/len(m),6) if m else None}
-    out = {'sourceFile':str(path),'label':'AdoptionSpeed==4 (no adoption within ~100 days)',
+    out = {'sourceFile':path.name,'source':'Kaggle petfinder-ai-fur-good competition starter data (petfinder-adoption-prediction/train/train.csv), downloaded via Kaggle API 19 Dec 2026; not scraped','dataLabel':'REAL STARTER DATA — Kaggle competition train.csv; label AdoptionSpeed==4 proxy','label':'AdoptionSpeed==4 (no adoption within ~100 days)',
            'split':split,'featureNames':FEATURE_NAMES,
            'coefficients':[round(c,12) for c in coef],
            'metrics':{'auc':round(auc(labels,probs),6),'trainN':len(tr),'testN':len(te),
-                      'prevalence':round(sum(labels)/len(labels),6),
+                      'prevalence':round(sum(labels)/len(labels),6),'meanPredicted':round(sum(probs)/len(probs),6),'brier':round(sum((p-y)**2 for p,y in zip(probs,labels))/len(labels),6),'ece':round(sum(abs(b['meanPredicted']-b['prevalence'])*b['n'] for b in calibration_bins(labels,probs) if b['n'])/len(labels),6),
                       'calibrationBins':calibration_bins(labels,probs),
                       'subgroups':{'older60Plus':sub(lambda r: float(r.get('Age') or 0)>=60),
-                                   'darkCoat':sub(lambda r: int(float(r.get('Color1') or 7)) in (1,3))}}}
-    Path('notebook/coefficients_real.json').write_text(json.dumps(out,indent=2))
+                                   'darkCoat':sub(lambda r: int(float(r.get('Color1') or 7)) in (1,3)),'youngerUnder60':sub(lambda r: float(r.get('Age') or 0)<60),'lighterCoat':sub(lambda r: int(float(r.get('Color1') or 7)) not in (1,3))}}}
+    Path('notebook/coefficients_real.json').write_text(json.dumps(out,indent=2)+'\n')
+    Path('notebook/coefficients.json').write_text(json.dumps(out,indent=2)+'\n')
     print(json.dumps(out['metrics'],indent=2)); print('coefficients:',out['coefficients'])
 if __name__ == '__main__': main()

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f1e8">
-  <meta name="description" content="A synthetic demo for listing improvements and sandbox sponsorships for pets predicted to wait longer.">
+  <meta name="description" content="Real starter-data model (holdout AUC 0.654) for listing improvements and sandbox sponsorships for pets predicted to wait longer.">
   <title>Long-Stay Lifeline — Give the overlooked a little more time</title>
   <link rel="stylesheet" href="styles.css">
   <script src="model.js" defer></script>
@@ -18,7 +18,7 @@
       <span>Long-Stay <b>Lifeline</b></span>
     </a>
     <div class="header-actions">
-      <span class="demo-tag" data-i18n="demoTag">SYNTHETIC DEMO</span>
+      <span class="demo-tag" data-i18n="demoTag">REAL-DATA MODEL · SANDBOX</span>
       <div class="language-toggle" role="group" aria-label="Language">
         <button type="button" data-language="en" aria-pressed="true">EN</button>
         <button type="button" data-language="ms" aria-pressed="false">BM</button>
@@ -34,7 +34,7 @@
       </div>
       <aside class="honesty-note" aria-label="Demo disclosure">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 22 20H2L12 3Z"/><path d="M12 9v5m0 3h.01"/></svg>
-        <div><strong data-i18n="honestyTitle">A transparent demo</strong><p data-i18n="honestyText">Model data is synthetic. Checkout is sandbox-only. No real donations are collected.</p></div>
+        <div><strong data-i18n="honestyTitle">A transparent demo</strong><p data-i18n="honestyText">Model trained on Kaggle starter data (holdout AUC 0.654). Sample pets are fictional. Checkout is sandbox-only.</p></div>
       </aside>
     </section>
 
@@ -59,7 +59,7 @@
               <label class="check"><input name="healthComplete" type="checkbox" checked><span data-i18n="healthComplete">Health fields complete</span></label>
               <label class="check"><input name="hasVideo" type="checkbox"><span data-i18n="hasVideo">Has a video</span></label>
             </fieldset>
-            <div class="field range-field"><label for="darkness"><span data-i18n="darknessLabel">Coat darkness</span><output id="darkness-value" for="darkness">40%</output></label><input id="darkness" name="darkness" type="range" min="0" max="100" value="40"><span class="field-hint" data-i18n="darknessHint">Coat darkness affects this synthetic score and is checked in subgroup metrics. It is never suggested as a fix.</span></div>
+            <div class="field range-field"><label for="darkness"><span data-i18n="darknessLabel">Coat darkness</span><output id="darkness-value" for="darkness">40%</output></label><input id="darkness" name="darkness" type="range" min="0" max="100" value="40"><span class="field-hint" data-i18n="darknessHint">Coat darkness affects this score and is checked in subgroup metrics. It is never suggested as a fix.</span></div>
           </div>
           <p id="validation-message" class="validation-message" role="alert" aria-live="polite"></p>
           <button class="button button-primary score-button" type="submit"><span data-i18n="scoreButton">See this listing’s demo score</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
@@ -68,7 +68,7 @@
         <section id="score-result" class="result-panel" aria-labelledby="result-heading" aria-live="polite">
           <div class="result-top"><div><span class="result-label" data-i18n="resultLabel">P(wait &gt; 90 days)</span><h3 id="result-heading" data-i18n="awaitingScore">Your listing score will appear here</h3></div><div class="score-orbit"><span id="risk-number">—</span><small>/ 100</small></div></div>
           <div class="risk-meter" aria-hidden="true"><span id="risk-meter-fill"></span></div>
-          <p class="result-disclaimer" data-i18n="resultDisclaimer">Illustrative probability from synthetic data, not an adoption forecast.</p>
+          <p class="result-disclaimer" data-i18n="resultDisclaimer">Estimate from Kaggle starter data (no adoption in ~100 days; holdout AUC 0.654). Not a guarantee.</p>
           <div class="drivers-wrap"><h4 data-i18n="driversTitle">Small changes to consider</h4><p id="drivers-empty" class="muted" data-i18n="driversEmpty">Score a listing to see practical, fixable suggestions.</p><ul id="drivers-list" class="drivers-list"></ul></div>
           <p id="individual-drops-note" class="individual-drops-note" data-i18n="individualDrops">Each driver is an individual estimate; drops are not additive.</p>
           <button id="result-sponsor" class="text-button" type="button" hidden><span data-i18n="sponsorThisListing">Sponsor this listing</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
@@ -78,7 +78,7 @@
 
     <section class="queue-section" aria-labelledby="queue-heading">
       <div class="section-heading queue-heading">
-        <div><p class="eyebrow" data-i18n="queueEyebrow">Meet a few demo pets</p><h2 id="queue-heading" data-i18n="queueTitle">A longer wait deserves a closer look.</h2><p class="section-intro" data-i18n="queueIntro">These six fictional profiles are ranked by the synthetic model’s risk score.</p></div>
+        <div><p class="eyebrow" data-i18n="queueEyebrow">Meet a few demo pets</p><h2 id="queue-heading" data-i18n="queueTitle">A longer wait deserves a closer look.</h2><p class="section-intro" data-i18n="queueIntro">These six fictional profiles are ranked by the real-data model’s risk score (71, 60, 55, 31, 28, 19).</p></div>
         <span class="step-mark" aria-hidden="true">02</span>
       </div>
       <ol id="pet-queue" class="pet-queue"></ol>

@@ -115,11 +115,11 @@ button { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
 .section-intro { max-width: 56ch; margin: .5rem 0 0; color: var(--muted); line-height: 1.5; }
 .pet-queue { padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 .pet-card { min-width: 0; padding: 1.1rem; border-radius: var(--radius); background: var(--white); display: grid; grid-template-columns: 76px minmax(0, 1fr); align-items: start; gap: .8rem; }
-.pet-token { width: 76px; min-height: 92px; padding: .55rem; display: grid; place-items: center; align-content: center; gap: .35rem; border-radius: 8px; background: #d7e1c3; color: var(--green-dark); text-align: center; }
+.pet-token { width: 76px; min-width: 0; min-height: 92px; padding: .5rem .35rem; display: grid; place-items: center; align-content: center; gap: .35rem; border-radius: 8px; background: #d7e1c3; color: var(--green-dark); text-align: center; overflow: hidden; }
 .pet-card:nth-child(3n + 2) .pet-token { background: #f5d99b; }
 .pet-card:nth-child(3n) .pet-token { background: #e8b4a0; }
 .pet-token strong { font-family: Georgia, serif; font-size: 1.5rem; font-weight: 500; }
-.pet-token span { font-size: .75rem; font-weight: 800; line-height: 1.2; text-transform: uppercase; letter-spacing: .035em; }
+.pet-token span { max-width: 100%; min-width: 0; font-size: .62rem; font-weight: 800; line-height: 1.25; text-transform: uppercase; letter-spacing: .02em; overflow-wrap: anywhere; word-break: break-word; }
 .pet-card-main { min-width: 0; }
 .pet-card h3 { margin: .05rem 0 .25rem; font-family: Georgia, serif; font-size: 1.38rem; font-weight: 500; }
 .pet-meta { margin: 0 0 .55rem; color: var(--muted); font-size: .78rem; }
@@ -201,7 +201,8 @@ button { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
   .queue-section { padding-inline: 1.5rem; }
   .pet-queue { grid-template-columns: 1fr; gap: .75rem; }
   .pet-card { grid-template-columns: 66px minmax(0, 1fr); padding: .9rem; }
-  .pet-token { width: 66px; min-height: 82px; }
+  .pet-token { width: 66px; min-height: 82px; padding: .45rem .3rem; }
+  .pet-token span { font-size: .58rem; letter-spacing: .015em; }
   .pet-story { min-height: 0; }
   .sponsor-section { grid-template-columns: 1fr; padding-block: 3.5rem; }
   .sponsor-copy h2 { max-width: 16ch; }
